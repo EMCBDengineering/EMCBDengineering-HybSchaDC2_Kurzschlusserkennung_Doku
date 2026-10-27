@@ -1,0 +1,168 @@
+\documentclass[12pt,a4paper]{report}
+\usepackage{geometry}
+\geometry{
+    a4paper,
+    total={150mm,247mm}
+}
+
+
+\usepackage{float} % für [H] bei Tabellen, ...
+\usepackage{color}
+\usepackage[export]{adjustbox}
+%\usepackage{xkeyval}
+\usepackage[svgnames]{xcolor}
+\usepackage{graphicx} % um Bilder einzufügen
+\usepackage[ngerman]{babel}
+\usepackage[ngerman]{datetime2} % für die Uhrzeit
+\usepackage{tikz}
+\usepackage{pgfplots} % zum erstellen von Grafiken, Funktionsgraphen, ...
+    \pgfmathsetmacro{\PI}{3.141592654} % Definition von Pi in den Grafiken
+\usepackage{svg} % zum einbinden von SVGs
+\usepackage[breaklinks, colorlinks=true, citecolor=black, linkcolor=black, urlcolor=black, filecolor=blue]{hyperref} % für Referenzierungen
+\usepackage{url} % für BibTeX
+\usepackage{siunitx} % für SI-Einheiten
+    \sisetup{locale=DE,separate-uncertainty}
+    \sisetup{fraction-function = \frac}
+\usepackage{amsmath} % für Ableitungen, Matrizen, ...
+\usepackage{amssymb} % für Mathe-Symbole, z. B. Mengen
+\usepackage{amsthm} % für Theoreme, Definitionen, ...
+\usepackage{tabularx} % für Tabellen laenger als eine Seite
+\usepackage[acronym, toc, section=chapter]{glossaries} % für Glossare
+\usepackage{booktabs}
+\usepackage{csquotes} % für BibTeX
+\usepackage{ifthen} % für BibTeX
+\usepackage{keyval} % für BibTeX
+\usepackage[toc, header, page]{appendix}
+\usepackage{nicefrac}
+\usepackage[german]{cleveref}
+\usepackage[format=hang, width=\linewidth]{caption}
+\usepackage{subcaption}
+\usepackage{thmtools}
+\usepackage{adjustbox}
+\usepackage{ulem} % zum durchstreichen von Text
+\usepackage{makecell}
+\usepackage{multirow}
+\usepackage{svg}
+% \usepackage{todonotes}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{notoccite}
+\usepackage{enumitem}
+\usepackage{microtype}
+
+\crefname{chapter}{Kapitel}{Kapitel}
+\Crefname{chapter}{Kapitel}{Kapitel}
+\crefname{section}{Kapitel}{Kapitel}
+\Crefname{section}{Kapitel}{Kapitel}
+\crefname{subsection}{Kapitel}{Kapitel}
+\Crefname{subsection}{Kapitel}{Kapitel}
+\crefname{subsubsection}{Kapitel}{Kapitel}
+\Crefname{subsubsection}{Kapitel}{Kapitel}
+
+\usetikzlibrary{calc}
+\usetikzlibrary{intersections}
+\usetikzlibrary{decorations.pathreplacing}
+\usetikzlibrary{angles, quotes, arrows.meta}
+\usetikzlibrary{positioning}
+
+\graphicspath{{bilder/}}
+
+\newglossary[slg]{symbolslist}{syi}{syg}{Symbolverzeichnis}
+\newglossary[klg]{konstanten}{knt}{kng}{Konstantenverzeichnis}
+\makeglossaries
+
+
+% Notationen
+\def\i{\ensuremath{\jmath}}
+\newcommand{\anfuehrungszeichen}[1]{\glqq #1\grqq}
+\newcommand{\schaetzwert}[1]{\ensuremath{\widehat{#1}}}
+\newcommand{\mittelwert}[1]{\ensuremath{\overline{#1}}}
+\newcommand{\spitzenwert}[1]{\ensuremath{{#1}_{\max}}}
+\newcommand{\minimum}[1]{\ensuremath{{#1}_{\min}}}
+\newcommand{\logzehn}[1]{\ensuremath{\log_{10}\left(#1\right)}}
+\newcommand{\exponential}[1]{\ensuremath{\exp\left(#1\right)}}
+\newcommand{\betrag}[1]{\ensuremath{\left\vert #1 \right\vert}}
+\newcommand{\verteilungsverfolgung}[2]{{#1} $\sim$ {#2}}
+\newcommand{\normalverteilung}[2]{\gls{normalverteilung}({#1}, {#2})}
+\newcommand{\minimize}[1]{\ensuremath{\min {#1}}}
+\newcommand{\fourier}[0]{\ensuremath{\mathcal{F}}}
+\newcommand{\fourierinv}[0]{\ensuremath{\mathcal{F}^{-1}}}
+\newcommand{\glsnum}[2]{\ensuremath{\gls{#1}~=~#2}}
+\newcommand{\codeinline}[1]{\textsc{#1}}
+\renewcommand{\theparagraph}{\Alph{paragraph})}
+\renewcommand{\thesubparagraph}{\theparagraph.\Alph{subparagraph})}
+\renewcommand*{\UrlFont}{\rmfamily}
+\def\lightgraybox{\vcenter{\hbox{\colorbox{lightgray}{}}}}
+
+\newtheorem{definition}{Definition}[chapter]
+
+\input{glossar}
+\input{akronyme}
+\input{einheiten}
+\input{konstanten}
+\input{parameter}
+\input{titelseite}
+
+
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{5}
+
+\pgfplotsset{compat=1.18}
+
+% Beginn des Dokuments
+\begin{document}
+
+\maketitle
+
+\newpage
+\pagenumbering{roman}
+\input{abstract}
+
+\newpage
+\addcontentsline{toc}{chapter}{Danksagung}
+\input{danksagung}
+
+\newpage
+\addcontentsline{toc}{chapter}{Inhaltsverzeichnis}
+\tableofcontents
+
+\newpage
+\pagenumbering{arabic}
+
+\glsresetall
+
+\input{kapitel/einleitung.tex}
+
+
+\input{kapitel/fazit.tex}
+
+
+\newpage
+\addcontentsline{toc}{chapter}{Abbildungsverzeichnis}
+\listoffigures
+
+\newpage
+\addcontentsline{toc}{chapter}{Tabellenverzeichnis}
+\listoftables
+
+\newpage
+\printglossary[title=Glossar, toctitle=Glossar]
+
+\newpage
+\printglossary[type=acronym, title=Abkürzungsverzeichnis, toctitle=Abkürzungsverzeichnis]
+
+\printglossary[type=konstanten, title=Konstantenverzeichnis, toctitle=Konstantenverzeichnis]
+
+\newpage
+\addcontentsline{toc}{chapter}{Mathematische Notationen}
+\input{mathematische_notation}
+
+\newpage
+\addcontentsline{toc}{chapter}{Literaturverzeichnis}
+\bibliographystyle{ieeetr}
+\bibliography{quellen}
+
+\newpage
+\input{eidesstattliche}
+
+\end{document}

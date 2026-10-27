@@ -1,0 +1,84 @@
+\chapter*{Zusammenfassung}
+\addcontentsline{toc}{chapter}{Zusammenfassung}
+
+
+% \begin{itemize}
+%     \item das positioniersystem biarc ist ein existierender sphärischer positionierer mit einem fokuspunkt, zwei radialwagen und einer rotationsplattform
+%     \begin{itemize}
+%         \item die radialwagen sollen sich auf konzentrischen kugeloberflächen um den fokuspunkt bewegen
+%         \item rotationsplattform soll das \gls{dut} im fokuspunkt rotieren können
+%     \end{itemize}
+%     \item das positioniersystem ist auf die erfassung bistatischer \gls{rcs}-messungen ausgelegt
+%     \item als reales system unterliegt er fertigungs- und montagebedingte imperfektionen
+%     \item diese äußern sich durch verkippung der achsen von ihrer ideallinie, sowie durch unterschiedliche abstände zwischen der referenzebene eines radialwagens und dem fokuspunkt des positionierers in abhängigkeit der maschinenkoordinate
+%     \item gegenstand dieser arbeit ist es, methoden zu erarbeiten, mit welchen der abstand zwischen der referenzebene eines radialwagens und dem fokuspunkt des positionierers ermittelt werden kann
+%     \item dafür muss der fokuspunkt bekannt sein
+%     \begin{itemize}
+%         \item dieser wurde mit geeigneten methoden bestimmt
+%     \end{itemize}
+% \end{itemize}
+
+Das Positioniersystem BiArc ist ein an der Technischen Universität Ilmenau vorhandener Positionierer. Ziel der Anlage ist die automatisierbare und reproduzierbare Erfassung des bistatische \gls{rcs} von Objekten unter einstellbarem Beleuchtungs- und Beobachtungswinkel. Idealerweise bewegen sich Sensoren auf konzentrischen Kugeloberflächen um einen gemeinsamen Fokuspunkt, in welchem des \gls{dut} positioniert wird. Technisch realisiert ist das Konzept durch die Verwendung zweier Radialwagen zur Bewegung der Sensoren, sowie einer Rotationsplattform zur Positionierung und Rotation des \gls{dut} im Fokuspunkt.
+% Durch das sphärische Positionierkonzept soll es einen Fokuspunkt geben, in dem man ein \gls{dut} positioniert. Zwei Radialwagen sollen sich auf konzentrischen Kugeloberflächen um den Fokuspunkt bewegen. Eine Rotationsplattform soll eine Rotation des \gls{dut} im Fokuspunkt ermöglichen. Die benötigten Sensoren können auf den Radialwagen montiert werden.
+
+Als reales System weicht die Anlage fertigungs- und montagebedingt vom idealen sphärischen Positionierkonzept ab. Dies manifestiert sich exemplarisch im Abstand zwischen der Referenzebene eines Radialwagens und dem Fokuspunkt in Ab\-hängigkeit der Maschinenkoordinate. In \gls{hf}-Messungen äußert sich dies als systematischer Phasenunterschied der Signale zwischen Sensor und \gls{dut}, wodurch Laufzeitunterschiede zwischen Sensor und \gls{dut} entstehen. Gegenstand dieser Arbeit ist die methodische Erarbeitung für die direkte Ermittlung des Abstands zwischen der Referenzebene eines Radialwagens und dem Fokuspunkt. Dafür muss die Lage des Fokuspunkts bekannt sein. Hierzu wird im Rahmen dieser Arbeit eine geeignete praktische Möglichkeit zu dessen Bestimmung erläutert. Zur Ermittlung des Abstands nutzt man ein breitbandiges \gls{hf}-Messsystem. Der Abstand wird an Hand des \gls{los}-Pfads zwischen einem Hornstrahler auf einem Radialwagen und einem omnidirektionalen Strahler im Fokuspunkt ermittelt.
+
+% Der direkte Abstand soll an Hand des \gls{los}-Pfads ermittelt werden. Dazu wird ein Hornstrahler auf einem Radialwagen als Beleuchterantenne, sowie ein omnidirektionaler Strahler im Fokuspunkt als Empfangsantenne montiert. Zum Transport der \gls{hf}-Signale zur Beleuchterantenne verwendet diese Arbeit eine \gls{rfof}-Verbindung.
+
+% \begin{itemize}
+%     \item für abstandsmessung wurde sich auf ein breitbandiges \gls{hf}-messsystem verständigt, welches aus einer hardware-basis und geeigneter digitaler signalverarbeitung besteht
+%     \item dazu soll der abstand direkt zwischen der referenzebene eines radialwagens und dem fokuspunkt als \gls{los}-Pfad ermittelt werden
+%     \begin{itemize}
+%         \item ein hornstrahler dient als beleuchter auf einem radialwagen
+%         \item ein omnidirektionaler empfänger ist befindet sich im fokuspunkt
+%         \item dadurch soll es möglich sein, den abstand in abhängigkeit der maschinenkoordinate zwischen der referenzebene eines radialwagens und dem fokuspunkt des positioniersystems direkt zu bestimmen, ohne den empfänger zu bewegen
+%         \item dadurch sollen ausschließlich die verläufe der achsen, auf denen sich die radialwagen bewegen, erfasst werden
+%     \end{itemize}
+%     \item in messungen ist neben der charakteristik des gemessenen kanals, auch die genutzten instrumente enthalten
+%     \item ziel der messtechnik ist es, die charakteristik der instrumente und des kanals zu trennen
+%     \item dazu werden in dieser arbeit mehrere methoden zur charakterisierung der genutzten instrumente erarbeitet und angewandt
+%     \begin{itemize}
+%         \item kalibrierung der zuleitungen
+%         \item kalibrierung des omnidirektionalen strahlers zur möglichst antennenfreien beschreibung der impulsantwort
+%         \item untersuchung der \gls{rfof}-verbindung auf die benötigte eingangsleistung, um zu gewährleisten, das sie als \gls{lti} betrachtet werden kann und ausreichend signalleistung vom messsystem detektierbar ist
+%     \end{itemize}
+%     \item mit hilfe der signalverarbeitung lassen sich die aussagen über die messergebnisse treffen und verbessern
+%     \begin{itemize}
+%         \item dazu wurde ein regularisierungs-filter zur kalibrierung des omnidirektionalen strahlers eingesetzt
+%         \item ebenso verwendet diese arbeit eine bandbegrenzung in der signalverarbeitung
+%         \item diese methoden führen zu einer schmal- bzw. breitbandigen verbesserung des \gls{snr}
+%     \end{itemize}
+%     \item anschließend wurde eine experimentelle validierung der methoden durchgeführt
+%     \begin{itemize}
+%         \item langzeitmessung \gls{hf}-messsystem
+%         \begin{itemize}
+%             \item durch diese wurde bei der genutzten sendeleistung bestätigt, dass die \gls{rfof}-Verbindung als \gls{lti} betrachtet werden kann
+%         \end{itemize}
+%         \item ermittlung des abstands zwischen der referenzebene eines radialwagens und dem fokuspunkt
+%         \begin{itemize}
+%             \item dadurch konnten abweichungen von $\pm\qty{7.5}{\milli\meter}$ im vergleich einer idealen sphäre festgestellt werden
+%             \item mit dieser messreihe ist es möglich, in nachfolgenden messungen die systematischen abstandsunterschiede zwischen der referenzebene eines radialwagen und dem fokuspunkt des positioniersystems in den messergebnissen zu korrigieren
+%             \item mit einer erneuten messung unter gleichen bedingungen konnte die reproduzierbarkeit der ergebnisse mit einer standardabweichung von \qty{0.5}{\milli\meter} belegt werden
+%         \end{itemize}
+%     \end{itemize}
+% \end{itemize}
+
+
+Ein weiterer Beitrag dieser Arbeit ist die Trennung der Charakteristik genutzter Messinstrumente von der Charakteristik des Positionierers. Dazu bedient sich diese Arbeit der Kalibrierung der benötigten Zuleitungen, sowie des omnidirektionalen Strahlers zur antennenfreien Beschreibung der Impulsantwort. Mit Hilfe von schmal- und breitbandigen Filtern wird das \gls{snr} verbessert und störende Frequenzanteile entfernt.
+% Zur Entfaltung des omnidirektionalen Strahlers nutzt diese Arbeit einen inversen Regularisierungs-Ansatz. Ebenso wird eine Begrenzung des Frequenzbereichs durchgeführt. Beide Methoden führen zu einer schmal- bzw. breitbandigen Verbesserung des \gls{snr}. Eine Erhöhung der Auflösung im Wegbereich ermöglicht Zeropadding. Die Schätzung des Abstands basiert auf der Ermittlung der größten Signalleistung im Wegbereich.
+
+Anschließend wird das \gls{hf}-Messsystem zur experimentellen Ermittlung des Abstands zwischen der Referenzebene eines Radialwagens und dem Fokuspunkt des Positionierers eingesetzt. Die Abweichungen der realen Kugeloberfläche vom Ideal werden in der Größenordnung $\pm\qty{7.5}{\milli\meter}$ ermittelt. Mit einer erneuten Messung wird die Reproduzierbarkeit der Ergebnisse mit einer Standardabweichung \qty{0.5}{\milli\meter} festgestellt. Mit dem Ergebnis dieser Arbeit ist es möglich, die systematischen Abstandsunterschiede zwischen der Referenzebene eines Radialwagens und dem Fokuspunkt des Positionierers bei nachfolgenden Messkampagnen zu kompensieren.
+
+
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+
+The BiArc positioning system is a positioning device located at the Technical University of Ilmenau. The system is designed to enable the automated and reproducible measurement of the bistatic radar cross-section (RCS) of objects under adjustable illumination and observation angles. Ideally, sensors move on concentric spherical surfaces around a common focal point, at which the device-under-test (DuT) is positioned. The concept is technically implemented using two radial carriages to move the sensors, as well as a rotation platform for positioning and rotating the DuT at the focal point.
+
+As a real-world system, the setup deviates from the ideal spherical positioning concept due to manufacturing and assembly factors. This is exemplified by the distance between the reference plane of a radial carriage and the focal point as a function of the machine coordinate. In radio-frequency (RF) measurements, this manifests as a systematic phase difference between the signals from the sensor and the DUT, resulting in time-of-flight differences between the sensor and the DUT. The subject of this thesis is the methodological development for the direct determination of the distance between
+the reference plane of a radial carriage and the focal point. To do this, the position of the focal point must be known. To this end, a suitable practical method for determining it is described in this thesis. A broadband RF measurement system is used to determine the distance. The distance is determined based on the line-of-sight (LoS) path between a horn antenna on a radial carriage and an omnidirectional antenna at the focal point.
+
+Another contribution of this work is the separation of the characteristics of the measurement instruments used from those of the positioner. To this end, this work employs the calibration of the required lead wires, as well as an omnidirectional radiator, to describe the impulse response without the use of an antenna. With the help of narrowband and broadband filters, the signal-to-noise ratio (SNR) is improved and interfering frequency components are removed.
+
+The RF measuring system is then used to experimentally determine the distance between the reference plane of a radial carriage and the focal point of the positioner. The deviations of the actual spherical surface from the ideal are found to be in the order of $\pm\qty{7.5}{\mm}$. A repeat measurement confirms the reproducibility of the results with a standard deviation of \qty{0.5}{\milli\meter}. The results of this work make it possible to compensate for the systematic distance differences between the reference plane of a radial carriage and the focal point of the positioner in subsequent measurement campaigns.
+

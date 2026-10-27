@@ -1,0 +1,62 @@
+\newcommand{\uniteil}[1]{{\large #1}}
+
+\renewcommand{\maketitle}{
+    \begin{titlepage}
+        \centering
+
+        \begin{tikzpicture}[remember picture, overlay]
+            \node at (0, -0.75) [opacity=0.25] {\includegraphics[height=8cm]{Technische_Universität_Ilmenau_kurz.pdf}};
+        \end{tikzpicture}
+
+        \uniteil{\universitaet}
+        \vspace{0.6cm}
+    
+        \uniteil{\fachgebiet}
+        \vspace{1.3cm}
+
+        {
+            \Large Einreichung eines Berichts über das Forschungspraktikum
+        }
+
+        \vspace{1cm}
+        
+        \hrule
+        \vspace{0.5cm}
+        {
+            \Large
+            \parbox{0.9\textwidth}{\title}
+        }
+        \vspace{0.5cm}
+        \hrule
+
+        \vspace{1cm}
+
+        {
+            \Large im Rahmen des Master-Studiengangs
+        
+            \vspace{0.3cm}
+            \textit{Elektro- und Informationstechnik}
+        }
+
+        \vspace{1cm}
+
+        {
+            \large
+            \begin{tabular}{rl}
+            Autor: & \autor\\
+            Matrikelnummer: & \matrikelnummer \\
+            Geburtsdatum: & \geburtsdatum \\
+            Geburtsort: & \geburtsort \\
+            \addlinespace
+            Betreuender Professor: & \professor \\
+            Unternehmensbetreuer: & \BetreuerEins
+            \end{tabular}
+        }
+
+        \vfill
+        
+        Datum der Einreichung: \today
+        
+        
+    \end{titlepage}
+}
