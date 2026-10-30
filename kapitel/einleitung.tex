@@ -1,20 +1,60 @@
-\chapter{Einleitung}
+\chapter{Einleitung} \label{chap:einleitung}
 
 \begin{itemize}
     \item einführung dc-schalten, hybrides schalten
+    \begin{itemize}
+        \item was ist hybrides schalten eigentlich? (mechanischer schalter, halbleiter, überspannungsschutz)
+    \end{itemize}
     \item warum überhaupt dc und nicht weiter ac?
     \item herausforderungen beim dc-schalten gegenüber ac-schalten
     \begin{itemize}
         \item kein nulldurchgang
         \item lichtbogenlöschung muss somit mit bedacht werden (ac kann zwar auch wieder entzünden, aber nulldurchgang ermöglicht besseres schalten)
     \end{itemize}
-    \item ggf. materialwanderung
-    \item stromerkennung
+    \item problem ist demnach, das der kontakt zerstört wird bzw. der widerstand sich erhöht
     \begin{itemize}
-        \item überstrom
-        \item kurzschluss
+        \item ggf. thema der materialwanderung
+    \end{itemize}
+    \item damit dies nicht geschieht, muss der strom korrekt erkannt werden
+    \begin{itemize}
+        \item um den zustand gut zu beschreiben, genügt in der regel der momentanwert und der anstieg (eventuell noch die beschleunigung, wenn diese sich messen lässt)
+        \item diese beiden werte sind für die detektion eines überstroms und eines kurzschlusses relevant
         \begin{itemize}
-            \item hiermit beschäftige ich mich in erster linie
+            \item mit kurzschluss beschäftige ich mich in erster linie
+            \item mit überstrom, wenn es die zeit hergibt
+        \end{itemize}
+    \end{itemize}
+    \item zu messen bedeutet einen vergleich durchzuführen
+    \begin{itemize}
+        \item verifikation ist deshalb ein wesentlicher teil der untersuchung
+        \item verifikation durch modellbildung und simulation
+        \item verifikation durch vergleich mit einem bestehenden messgerät, welches man als standard begreift
+    \end{itemize}
+    \item kurzschluss wollen wir mit der induzierten spannung in eine spule messen, da diese linear zum stromanstieg ist (u = M * di/dt)
+    \begin{itemize}
+        \item bestehendes system: rogowski-spulen
+        \begin{itemize}
+            \item frage dazu: was ist das geschickte am rogowski-design?
+            \item warum kann ich den stromdurchflossenen leiter an eine beliebige stelle innerhalb der schleife legen und messe (unter vergleichbaren bedingungen) den gleichen stromanstieg?
+            \begin{itemize}
+                \item lösen der maxwell-gleichungen mit getroffenen annahmen
+            \end{itemize}
+        \end{itemize}
+        \item unsere erste idee: planares design auf pcb
+        \begin{itemize}
+            \item einfache leiterschleife in pcb fräsen für prototypen-design
+            \item vergleich mit rogowski-spule
+            \item erwarteter nachteil: verlust der unabhängigkeit der beliebigen platzierung des stromdurchflossenen leiters
+            \item vorteil: fertigungsgüte ist wahrscheinlich nicht so hoch
+            \item frage dazu: wie sehr hängt meine induzierte spannung vom abstand ab (abstand geht logarithmisch in die gegeninduktivität M ein)
+            \begin{itemize}
+                \item spielt die fertigungstoleranz dabei eine wesentliche rolle? wenn ja, wie stark?
+            \end{itemize}
+        \end{itemize}
+        \item unsere zweite idee: rogowski-spule in pcb einbringen
+        \begin{itemize}
+            \item frage: muss ich die rogowski-schleife kreisförmig auslegen oder kann ich sie auch rechteckig gestalten?
+            \item verliere ich dann beliebige platzierbarkeit?
         \end{itemize}
     \end{itemize}
 \end{itemize}
