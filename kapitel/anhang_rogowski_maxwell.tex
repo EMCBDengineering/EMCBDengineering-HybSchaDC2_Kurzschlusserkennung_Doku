@@ -1,0 +1,52 @@
+\chapter{Lösung der Maxwell-Gleichungen für eine Rogowski-Spule}
+
+Ausgangslage:
+\begin{itemize}
+    \item stromdurchflossener leiter in rogowski-spule
+    \item leiter ist exzentrisch zum mittelpunkt der spule
+\end{itemize}
+
+Frage: wie stark beeinflusst die deplatzierung des leiters die gegeninduktivität \gls{gegeninduktivitaet}?
+
+magnetische feldstärke \gls{magnetische_feldstaerke} außerhalb eines stromdurchflossenen leiters ist definiert als:
+
+\begin{equation}
+    \gls{magnetische_feldstaerke} = \frac{\gls{Strom}}{2 \cdot \pi \cdot \gls{abstand_r}} \cdot \gls{einheitsvektor_phi} = \frac{\gls{Strom}}{2 \cdot \pi \cdot (\gls{ortskoordinate_x}^2 + \gls{ortskoordinate_y}^2)} \cdot \begin{pmatrix}
+        - \gls{ortskoordinate_y} \\
+        \gls{ortskoordinate_x} \\
+        0
+    \end{pmatrix}
+\end{equation}
+
+magnetische flussdichte \gls{magnetische_flussdichte} ist über
+
+\begin{equation} \label{eq:flussdichte_kartesisch}
+    \gls{magnetische_flussdichte} = \gls{permeabilitaet} \cdot \gls{magnetische_feldstaerke} = \gls{permeabilitaet} \cdot \frac{\gls{Strom}}{2 \cdot \pi \cdot (\gls{ortskoordinate_x}^2 + \gls{ortskoordinate_y}^2)} \cdot \begin{pmatrix}
+        - \gls{ortskoordinate_y} \\
+        \gls{ortskoordinate_x} \\
+        0
+    \end{pmatrix}
+\end{equation}
+
+mit der magnetischen feldstärke \gls{magnetische_feldstaerke} gekoppelt.
+
+magnetische feldstärke in spule ist dabei abhängig von Radius \gls{radius} und deplatzierung $\gls{ortsvektor_kartesisch}^{'}$
+
+\begin{equation} \label{eq:ortsvektor_deplatzierung}
+    \gls{ortsvektor_zylindrisch}^{'} = \begin{pmatrix}
+        \gls{ortskoordinate_x}^{'} + \gls{radius} \cdot \cos{\gls{phi}} \\
+        \gls{ortskoordinate_y}^{'} + \gls{radius} \cdot \sin{\gls{phi}} \\
+        0
+    \end{pmatrix}
+\end{equation}
+
+setzt man \cref{eq:ortsvektor_deplatzierung} in \cref{eq:flussdichte_kartesisch}, so erhält man
+
+\begin{equation} \label{eq:flussdichte_kartesisch}
+    \gls{magnetische_flussdichte} = \gls{permeabilitaet} \cdot \frac{\gls{Strom}}{2 \cdot \pi \cdot ((\gls{ortskoordinate_x}^{'} + \gls{radius} \cdot \cos{\gls{phi}})^2 + (\gls{ortskoordinate_y}^{'} + \gls{radius} \cdot \sin{\gls{phi}})^2)} \cdot \begin{pmatrix}
+        - (\gls{ortskoordinate_y}^{'} + \gls{radius} \cdot \sin{\gls{phi}}) \\
+        \gls{ortskoordinate_x}^{'} + \gls{radius} \cdot \cos{\gls{phi}} \\
+        0
+    \end{pmatrix}
+\end{equation}
+
