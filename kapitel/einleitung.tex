@@ -31,6 +31,7 @@
         \item verifikation durch vergleich mit einem bestehenden messgerät, welches man als standard begreift
     \end{itemize}
     \item kurzschluss wollen wir mit der induzierten spannung in eine spule messen, da diese linear zum stromanstieg ist (u = M * di/dt)
+    \item ziel ist es einen robusten und einfachen sensor zur erfassung des stromanstiegs zu bauen
     \begin{itemize}
         \item bestehendes system: rogowski-spulen
         \begin{itemize}
@@ -49,6 +50,7 @@
             \item frage dazu: wie sehr hängt meine induzierte spannung vom abstand ab (abstand geht logarithmisch in die gegeninduktivität M ein)
             \begin{itemize}
                 \item spielt die fertigungstoleranz dabei eine wesentliche rolle? wenn ja, wie stark?
+                \item wie weit kann ich den stromdurchflossenen leiter deplatzieren, ohne das sich die deplatzierung wesentlich in der induzierten spannung äußert? (vielleicht $\pm \qty{10}{\percent}$)
             \end{itemize}
         \end{itemize}
         \item unsere zweite idee: rogowski-spule in pcb einbringen
@@ -58,3 +60,5 @@
         \end{itemize}
     \end{itemize}
 \end{itemize}
+
+
