@@ -1,4 +1,4 @@
-\chapter{Lösung der Maxwell-Gleichungen für eine Rogowski-Spule}
+\chapter{Lösung der Maxwell-Gleichungen für eine Rogowski-Spule} \label[appendix]{appendix:rogowski_maxwell}
 
 Ausgangslage:
 \begin{itemize}
@@ -35,18 +35,86 @@ magnetische feldstärke in spule ist dabei abhängig von Radius \gls{radius} und
 \begin{equation} \label{eq:ortsvektor_deplatzierung}
     \gls{ortsvektor_zylindrisch}^{'} = \begin{pmatrix}
         \gls{ortskoordinate_x}^{'} + \gls{radius} \cdot \cos{\gls{phi}} \\
-        \gls{ortskoordinate_y}^{'} + \gls{radius} \cdot \sin{\gls{phi}} \\
+        \gls{radius} \cdot \sin{\gls{phi}} \\
         0
     \end{pmatrix}
 \end{equation}
 
 setzt man \cref{eq:ortsvektor_deplatzierung} in \cref{eq:flussdichte_kartesisch}, so erhält man
 
-\begin{equation} \label{eq:flussdichte_kartesisch}
-    \gls{magnetische_flussdichte} = \gls{permeabilitaet} \cdot \frac{\gls{Strom}}{2 \cdot \pi \cdot ((\gls{ortskoordinate_x}^{'} + \gls{radius} \cdot \cos{\gls{phi}})^2 + (\gls{ortskoordinate_y}^{'} + \gls{radius} \cdot \sin{\gls{phi}})^2)} \cdot \begin{pmatrix}
-        - (\gls{ortskoordinate_y}^{'} + \gls{radius} \cdot \sin{\gls{phi}}) \\
+\begin{equation}
+    \gls{magnetische_flussdichte} = \gls{permeabilitaet} \cdot \frac{\gls{Strom}}{2 \cdot \pi \cdot ((\gls{ortskoordinate_x}^{'} + \gls{radius} \cdot \cos{\gls{phi}})^2 + (\gls{radius} \cdot \sin{\gls{phi}})^2)} \cdot \begin{pmatrix}
+        - (\gls{radius} \cdot \sin{\gls{phi}}) \\
         \gls{ortskoordinate_x}^{'} + \gls{radius} \cdot \cos{\gls{phi}} \\
         0
     \end{pmatrix}
 \end{equation}
+
+Der magnetische Fluss \gls{magnetischer_fluss} ist im Allgemeinen gegeben durch
+\begin{equation} \label{eq:magnetischer_fluss_allgemein}
+    \gls{magnetischer_fluss} = \int_{\gls{flaeche}} \gls{magnetische_flussdichte} \, \mathrm{d}\vec{\gls{flaeche}}
+\end{equation}
+
+Hierbei wird ausschließlich über die Windungsfläche integriert.
+Nehmen wir an, das die magnetische Flussdichte in einer Windung quasi-konstant ist, so wird das Integral zu einer Multiplikation und es gilt:
+\begin{equation}
+    \gls{magnetischer_fluss} (\gls{phi}) \approx \gls{flaeche} \cdot \gls{magnetische_flussdichte} \cdot \gls{einheitsvektor_phi},
+\end{equation}
+wobei
+\begin{align}
+    \gls{einheitsvektor_phi} = \begin{pmatrix}
+        -\sin{\gls{phi}} \\
+        \cos{\gls{phi}} \\
+        0
+    \end{pmatrix}
+\end{align}
+ist.
+
+Der gesamte magnetische Fluss, auch verketteter Fluss \gls{verketteter_fluss} genannt, ergibt sich als Ring-Integral über den Winkel \gls{phi} des magnetischen Flusses \gls{magnetischer_fluss}(\gls{phi}):
+\begin{align} \label{eq:verketteter_fluss_integral}
+    \gls{verketteter_fluss} &= \frac{\gls{windungszahl}}{2 \pi} \cdot \oint \gls{magnetischer_fluss} (\gls{phi}) \, \mathrm{d} \gls{phi} \\
+    &= \frac{\gls{windungszahl}}{2 \pi} \cdot \frac{\gls{permeabilitaet} \cdot \gls{Strom} \cdot \gls{flaeche}}{2\pi} \int_{0}^{2 \pi} \frac{\gls{radius} + \gls{ortskoordinate_x}^{'} \cdot \cos{\gls{phi}}}{(\gls{ortskoordinate_x}^{'} + \gls{radius} \cdot \cos{\gls{phi}})^2 + (\gls{radius} \cdot \sin{\gls{phi}})^2} \, \mathrm{d} \gls{phi} \\
+    &= \frac{\gls{windungszahl}}{2 \pi} \cdot \frac{\gls{permeabilitaet} \cdot \gls{Strom} \cdot \gls{flaeche}}{2\pi} \underbrace{\int_{0}^{2 \pi} \frac{\gls{radius} + \gls{ortskoordinate_x}^{'} \cdot \cos{\gls{phi}}}{\gls{radius}^2 + \gls{ortskoordinate_x}^{'2} + 2 \gls{radius} \cdot \gls{ortskoordinate_x}^{'} \cdot \cos{\gls{phi}}} \, \mathrm{d} \gls{phi}}_{I}.
+\end{align}
+
+Das Integral $I$ kann in zwei Teile
+\begin{align}
+    \int_{0}^{2 \pi} \frac{\gls{radius} + \gls{ortskoordinate_x}^{'} \cdot \cos{\gls{phi}}}{\gls{radius}^2 + \gls{ortskoordinate_x}^{'2} + 2 \gls{radius} \cdot \gls{ortskoordinate_x}^{'} \cdot \cos{\gls{phi}}} \, \mathrm{d} \gls{phi} \\
+    = \underbrace{\int_{0}^{2 \pi} \frac{\gls{radius}}{\gls{radius}^2 + \gls{ortskoordinate_x}^{'2} + 2 \gls{radius} \cdot \gls{ortskoordinate_x}^{'} \cdot \cos{\gls{phi}}} \, \mathrm{d} \gls{phi}}_{I_1} + \underbrace{\int_{0}^{2 \pi} \frac{\gls{ortskoordinate_x}^{'} \cdot \cos{\gls{phi}}}{\gls{radius}^2 + \gls{ortskoordinate_x}^{'2} + 2 \gls{radius} \cdot \gls{ortskoordinate_x}^{'} \cdot \cos{\gls{phi}}} \, \mathrm{d} \gls{phi}}_{I_2}
+\end{align}
+
+separiert werden, wobei $I_2$ umgeschrieben werden kann als
+\begin{align}
+    \int_{0}^{2 \pi} \frac{\gls{ortskoordinate_x}^{'} \cdot \cos{\gls{phi}}}{\gls{radius}^2 + \gls{ortskoordinate_x}^{'2} + 2 \gls{radius} \cdot \gls{ortskoordinate_x}^{'} \cdot \cos{\gls{phi}}} \, \mathrm{d} \gls{phi} \\
+    = \underbrace{\int_{0}^{2 \pi} \frac{\gls{ortskoordinate_x}^{'}}{2 \gls{radius} \cdot \gls{ortskoordinate_x}^{'}} \, \mathrm{d} \gls{phi}}_{I_{21}} - \underbrace{\int_{0}^{2 \pi} \gls{ortskoordinate_x}^{'} \cdot \frac{\gls{radius}^2 + \gls{ortskoordinate_x}^{'2}}{2 \gls{radius} \cdot \gls{ortskoordinate_x}^{'} \cdot (\gls{radius}^2 + \gls{ortskoordinate_x}^{'2} + 2 \gls{radius} \cdot \gls{ortskoordinate_x}^{'} \cdot \cos{\gls{phi}})} \, \mathrm{d} \gls{phi}}_{I_{22}}.
+\end{align}
+
+Das Integral ist allgemein gelöst durch
+\begin{align}
+    \int_0^{2\pi} \frac{1}{a + b \cdot \cos{\gls{phi}}} \, \mathrm{d} \gls{phi} = \frac{2\pi}{\sqrt{a^2 - b^2}}.
+\end{align}
+
+Das Integral $I$ ergibt sich dann zu
+\begin{align}
+    &\underbrace{\gls{radius} \cdot \frac{2\pi}{\sqrt{(\gls{radius}^2 + \gls{ortskoordinate_x}^{'2})^2 - (2 \gls{radius} \cdot \gls{ortskoordinate_x}^{'})^2}}}_{I_1} + \underbrace{\frac{2\pi}{2 \gls{radius}}}_{I_{21}} - \underbrace{\frac{\gls{radius}^2 + \gls{ortskoordinate_x}^{'2}}{2 \gls{radius}} \cdot \frac{2\pi}{\sqrt{(\gls{radius}^2 + \gls{ortskoordinate_x}^{'2})^2 - (2 \gls{radius} \cdot \gls{ortskoordinate_x}^{'})^2}}}_{I_{22}} \\
+    &= \gls{radius} \cdot \frac{2\pi}{\gls{radius}^2 - \gls{ortskoordinate_x}^{'2}} + \frac{2\pi}{2 \gls{radius}}- \frac{\gls{radius}^2 + \gls{ortskoordinate_x}^{'2}}{2 \gls{radius}} \cdot \frac{2\pi}{\gls{radius}^2 - \gls{ortskoordinate_x}^{'2}} \\
+    &= 2 \pi \cdot \left( \frac{2 \gls{radius}}{2 \gls{radius}} \cdot \frac{\gls{radius}}{\gls{radius}^2 - \gls{ortskoordinate_x}^{'2}} + \frac{1}{2 \gls{radius}} \cdot \frac{\gls{radius}^2 - \gls{ortskoordinate_x}^{'2}}{\gls{radius}^2 - \gls{ortskoordinate_x}^{'2}} - \frac{1}{2 \gls{radius}} \cdot \frac{\gls{radius}^2 + \gls{ortskoordinate_x}^{'2}}{\gls{radius}^2 - \gls{ortskoordinate_x}^{'2}} \right) \\
+    &= 2 \pi \cdot \frac{1}{2 \gls{radius} \cdot (\gls{radius}^2 - \gls{ortskoordinate_x}^{'2})} \cdot \left( 2 \gls{radius}^2 + \gls{radius}^2 - \gls{ortskoordinate_x}^{'2} - \gls{radius}^2 - \gls{ortskoordinate_x}^{'2} \right) \\
+    &= 2 \pi \cdot \frac{1}{2 \gls{radius} \cdot (\gls{radius}^2 - \gls{ortskoordinate_x}^{'2})} \cdot \left( 2 \gls{radius}^2 - 2 \gls{ortskoordinate_x}^{'2} \right) \\
+    &= 2 \pi \cdot \frac{1}{\gls{radius}}.
+\end{align}
+
+Dadurch ergibt sich der verkettet magnetische Fluss zu
+\begin{align}
+    \gls{verketteter_fluss} = \frac{\gls{windungszahl}}{2 \pi} \cdot \frac{\gls{permeabilitaet} \cdot \gls{Strom} \cdot \gls{flaeche}}{2\pi} \cdot \frac{2\pi}{\gls{radius}}.
+\end{align}
+
+Die Gegeninduktivität \gls{gegeninduktivitaet} ist gegeben durch
+\begin{align}
+    \gls{gegeninduktivitaet} &= \frac{\gls{verketteter_fluss}}{\gls{Strom}} \\
+    &= \gls{windungszahl} \cdot \frac{\gls{permeabilitaet} \cdot \gls{flaeche}}{2 \pi \cdot \gls{radius}}.
+\end{align}
+
+Demnach ist die Gegeninduktivität zwischen stromdurchflossenem Leiter und Rogowski-Spule nicht von der Position des Leiters in Bezug zur Rogowski-Spule abhängig, solange der Leiter innerhalb der Spule ist.
+
 

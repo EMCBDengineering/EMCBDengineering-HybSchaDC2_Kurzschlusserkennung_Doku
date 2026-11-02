@@ -30,7 +30,7 @@
         \item verifikation durch modellbildung und simulation
         \item verifikation durch vergleich mit einem bestehenden messgerät, welches man als standard begreift
     \end{itemize}
-    \item kurzschluss wollen wir mit der induzierten spannung in eine spule messen, da diese linear zum stromanstieg ist (u = M * di/dt)
+    \item kurzschluss wollen wir mit der induzierten spannung in eine spule messen, da diese linear zum stromanstieg ist ($\gls{Spannung} = \gls{gegeninduktivitaet} \cdot \gls{stromanstieg}$)
     \item ziel ist es einen robusten und einfachen sensor zur erfassung des stromanstiegs zu bauen
     \begin{itemize}
         \item bestehendes system: rogowski-spulen
@@ -38,7 +38,8 @@
             \item frage dazu: was ist das geschickte am rogowski-design?
             \item warum kann ich den stromdurchflossenen leiter an eine beliebige stelle innerhalb der schleife legen und messe (unter vergleichbaren bedingungen) den gleichen stromanstieg?
             \begin{itemize}
-                \item lösen der maxwell-gleichungen mit getroffenen annahmen
+                \item lösen der maxwell-gleichungen mit getroffenen annahmen (siehe \cref{appendix:rogowski_maxwell})
+                \item eigentlich ist es nur die erste Maxwell-Gleichung (Ampère'sches Gesetz)
             \end{itemize}
         \end{itemize}
         \item unsere erste idee: planares design auf pcb
@@ -46,7 +47,7 @@
             \item einfache leiterschleife in pcb fräsen für prototypen-design
             \item vergleich mit rogowski-spule
             \item erwarteter nachteil: verlust der unabhängigkeit der beliebigen platzierung des stromdurchflossenen leiters
-            \item vorteil: fertigungsgüte ist wahrscheinlich nicht so hoch
+            \item vorteil: fertigungstoleranz wahrscheinlich nicht entscheidend
             \item frage dazu: wie sehr hängt meine induzierte spannung vom abstand ab (abstand geht logarithmisch in die gegeninduktivität M ein)
             \begin{itemize}
                 \item spielt die fertigungstoleranz dabei eine wesentliche rolle? wenn ja, wie stark?
@@ -60,5 +61,7 @@
         \end{itemize}
     \end{itemize}
 \end{itemize}
+
+
 
 
