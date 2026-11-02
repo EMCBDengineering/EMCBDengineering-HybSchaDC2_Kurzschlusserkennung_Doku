@@ -1,0 +1,27 @@
+\chapter{Auslegung der Induktivität}
+
+\begin{itemize}
+    \item Modelle mit Parametern versehen
+    \item Simulationsergebnisse
+    \item Vergleich mit vorhandener Rogowski-Spule
+\end{itemize}
+
+\begin{itemize}
+    \item unsere erste idee: planares design auf pcb
+    \begin{itemize}
+        \item einfache leiterschleife in pcb fräsen für prototypen-design
+        \item vergleich mit rogowski-spule
+        \item erwarteter nachteil: verlust der unabhängigkeit der beliebigen platzierung des stromdurchflossenen leiters
+        \item vorteil: fertigungstoleranz wahrscheinlich nicht entscheidend
+        \item frage dazu: wie sehr hängt meine induzierte spannung vom abstand ab (abstand geht logarithmisch in die gegeninduktivität M ein)
+        \begin{itemize}
+            \item spielt die fertigungstoleranz dabei eine wesentliche rolle? wenn ja, wie stark?
+            \item wie weit kann ich den stromdurchflossenen leiter deplatzieren, ohne das sich die deplatzierung wesentlich in der induzierten spannung äußert? (vielleicht $\pm \qty{10}{\percent}$)
+        \end{itemize}
+    \end{itemize}
+    \item unsere zweite idee: rogowski-spule in pcb einbringen
+    \begin{itemize}
+        \item frage: muss ich die rogowski-schleife kreisförmig auslegen oder kann ich sie auch rechteckig gestalten?
+        \item verliere ich dann beliebige platzierbarkeit?
+    \end{itemize}
+\end{itemize}
