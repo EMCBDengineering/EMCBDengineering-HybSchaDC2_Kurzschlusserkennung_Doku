@@ -1,0 +1,129 @@
+% Source - https://tex.stackexchange.com/a/71091
+% Posted by Tom Bombadil
+% Retrieved 2026-11-10, License - CC BY-SA 3.0
+
+\documentclass[tikz,border=5mm]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+
+\begin{document}
+
+\def\coilcolor{orange!85!black}
+
+\usetikzlibrary{decorations.markings, arrows.meta}
+
+\tikzset{
+    middlearrow/.style={
+        postaction={
+            decorate,
+            decoration={
+                markings,
+                mark=at position 0.50 with {
+                    \arrow{Stealth}
+                }
+            }
+        }
+    },
+    middlearrow_reverse/.style={
+        postaction={
+            decorate,
+            decoration={
+                markings,
+                mark=at position 0.50 with {
+                    \arrow{Stealth[reversed]}
+                }
+            }
+        }
+    }
+}
+
+\newcommand{\xangle}{90}
+\newcommand{\yangle}{0}
+\newcommand{\zangle}{0}
+
+\newcommand{\xlength}{1}
+\newcommand{\ylength}{1}
+\newcommand{\zlength}{1}
+
+\pgfmathsetmacro{\xx}{\xlength*cos(\xangle)}
+\pgfmathsetmacro{\xy}{\xlength*sin(\xangle)}
+\pgfmathsetmacro{\yx}{\ylength*cos(\yangle)}
+\pgfmathsetmacro{\yy}{\ylength*sin(\yangle)}
+\pgfmathsetmacro{\zx}{\zlength*cos(\zangle)}
+\pgfmathsetmacro{\zy}{\zlength*sin(\zangle)}
+
+\begin{tikzpicture}
+[   x={(\xx cm,\xy cm)},
+    y={(\yx cm,\yy cm)},
+    z={(\zx cm,\zy cm)},
+    kontakt/.style={
+        circle, draw=\coilcolor, fill=white, inner sep=0pt, minimum size=4pt, line width=1.4pt
+    }
+]
+
+\pgfmathsetmacro{\RO}{0.5}
+\pgfmathsetmacro{\RI}{2}
+\pgfmathsetmacro{\K}{20}
+
+\pgfmathsetmacro{\doubleRO}{2*\RO}
+
+\pgfmathsetmacro{\angleOffset}{200}
+
+
+\xdef\initialx{{(\RI + \RO * sin(\K * \angleOffset)) * cos(\angleOffset)}}
+\xdef\initialy{{(\RI + \RO*sin(\K* \angleOffset))*sin(\angleOffset)}}
+\xdef\initialz{{\RO * cos(\K * \angleOffset) + 1}}
+
+\draw[color=\coilcolor, thick] (\initialx, \initialy, \initialz) -- ++(-0.5, 0, 0) node[kontakt, label={[text=\coilcolor]left: {\bfseries -}}] {};
+
+\foreach \v in {200.1,200.2,...,525.1}
+{   
+    \pgfmathsetmacro{\newx}{(\RI + \RO*sin(\K*\v))*cos(\v)}
+    \pgfmathsetmacro{\newy}{(\RI + \RO*sin(\K*\v))*sin(\v)}
+    \pgfmathsetmacro{\newz}{\RO*cos(\K*\v) + 1}
+
+    \draw[\coilcolor,thick] (\initialx, \initialy, \initialz) -- (\newx, \newy, \newz);
+    \xdef\initialx{\newx}
+    \xdef\initialy{\newy}
+    \xdef\initialz{\newz}
+
+}
+
+\draw[color=\coilcolor, thick] (\initialx, \initialy, \initialz) -- ++(-0.5, 0, 0) node[kontakt, label={[text=\coilcolor]left: {\bfseries +}}] {};
+
+
+\draw[very thick, middlearrow] (-3, 0, -3) -- node[below] {$I$} (3, 0, 3);
+
+
+% Magnetfeldlinie: Kreis in der yz-Ebene
+\draw[
+    blue,
+    thick,
+    middlearrow_reverse,
+    decoration={
+        markings,
+        mark = at position 0.5 with {\node[right] {$\vec{B}$};}
+    },
+    postaction={decorate}
+]
+plot[
+    domain=-180:180,
+    samples=100,
+    variable=\t
+]
+(
+    {\RI/3 * sin(\t)},
+    {\RI/3 * cos(\t)},
+    {0}
+);
+
+\pgfmathsetmacro{\arrowlength}{1 / sqrt(2)}
+
+\draw[->] (-3, -0.1, -5.1) -- ++(0, \arrowlength, \arrowlength) node[right] {x};
+\draw[->] (-3.1, 0, -5.1) -- ++(\arrowlength, 0, \arrowlength) node[above right] {y};
+\draw[->] (-3.1, 0, -5) -- ++(1, 0, 0) node[left] {z};
+
+
+\end{tikzpicture}
+
+\end{document}
