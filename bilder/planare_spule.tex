@@ -1,0 +1,148 @@
+
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{tikz}
+
+\begin{document}
+
+\begin{tikzpicture}[
+    line cap=round,
+    line join=round,
+    coil/.style={
+        draw=orange!85!black,
+        line width=1.4pt
+    },
+    kontakt/.style={
+        circle, draw=orange!85!black, fill=white, inner sep=0pt, minimum size=4pt, line width=1.4pt
+    }
+]
+
+
+\usetikzlibrary{decorations.markings, arrows.meta}
+
+\tikzset{
+    middlearrow/.style={
+        postaction={
+            decorate,
+            decoration={
+                markings,
+                mark=at position 0.20 with {
+                    \arrow{Stealth}
+                }
+            }
+        }
+    }
+}
+
+
+% Parameter der Spule
+\def\N{6}       % Windungszahl
+\def\R{1.5}     % halbe Breite
+\def\H{1}     % Spulenlänge
+\def\D{1.5}     % Spulentiefe
+
+% Parameter des stromdurchflossenen Leiters
+\def\zI{2.425}       % Höhe des Leiters
+\def\RB{1.5}      % Radius der Magnetfeldlinie
+
+% Projektion
+\begin{scope}[
+    x={(1cm,0cm)},
+    y={(0.35cm,0.25cm)},
+    z={(0cm,1cm)}
+]
+
+% Plus-Kontakt
+\node[kontakt, label={[text=orange!85!black]below: {\bfseries +}}] at (-\R - 0.1, 0, \D) {};
+
+% Spule
+\foreach \i in {0,...,\N} {
+
+    \pgfmathsetmacro{\y}{\i}
+    \pgfmathsetmacro{\yp}{\i + \H/2}
+    \pgfmathsetmacro{\ypp}{\i + \H}
+
+    % Nächste Windung
+    \draw[coil]
+        (-\R,\y,\D)
+        -- (\R,\y,\D)
+        -- (\R,\y,0)
+        -- (-\R,\y,0)
+        -- (-\R,\yp,0)
+        -- (-\R,\yp,\D)
+        -- (-\R, \ypp, \D);
+}
+
+% Minus-Kontakt
+\node[kontakt, label={[text=orange!85!black]left: {\bfseries -}}] at (-\R, \N + \H + 0.1, \D) {};
+
+% Parameter Breite der Spule
+\draw[dashed, gray] (-\R, 0, -1) -- +(0, 0, 1);
+\draw[dashed, gray] (\R, 0, -1) -- +(0, 0, 1);
+\draw[dashed, gray, <->] (-\R, 0, -0.75) -- node[above] {$l$} +(2*\R, 0, 0);
+
+% Parameter Höhe der Spule
+\draw[dashed, gray] (-2, 0, \D) -- +(-0.5, 0, 0);
+\draw[dashed, gray] (-2, 0, 0) -- +(-0.5, 0, 0);
+\draw[<->, gray, dashed] (-2.25, 0, \D) -- node[left] {$R$} +(0, 0, -\D);
+
+
+% Stromdurchflossener Leiter (parallel zur x-Achse)
+\draw[
+    very thick,
+    middlearrow
+]
+(-2,0,\zI) -- (3,0,\zI)
+node[above] at (-1.25, 0, \zI) {$I$};
+
+\draw[dashed, gray] (-2, 0, 2) -- (-0.75, 0, 2);
+\draw[dashed, gray, <->] (-1.75, 0, \zI) -- node[left] {$r_u$} (-1.75, 0, 2);
+
+
+% Magnetfeldlinie: Kreis in der yz-Ebene
+\draw[
+    blue,
+    thick
+]
+plot[
+    domain=-90:270,
+    samples=100,
+    variable=\t
+]
+(
+    {0},
+    {\RB*cos(\t)},
+    {\zI+\RB*sin(\t)}
+);
+
+% Richtungspfeil des Magnetfeldes
+\draw[
+    blue,
+    thick,
+    middlearrow
+]
+plot[
+    domain=12:24,
+    samples=15,
+    variable=\t
+]
+(
+    {0},
+    {\RB*cos(\t)},
+    {\zI+\RB*sin(\t)}
+);
+
+% Beschriftung Magnetfeld
+\node[blue] at (-0.5,\RB,\zI + 0.1) {$\vec{B}$};
+
+
+
+\draw[->] (-3.625, 0, 0) -- +(0.625, 0, 0) node[right] {x};
+\draw[->] (-3.5, -0.25, 0) -- +(0, 1.25, 0) node[above right] {y};
+\draw[->] (-3.5, 0, -0.125) -- +(0, 0, 0.625) node[above] {z};
+
+
+
+\end{scope}
+\end{tikzpicture}
+
+\end{document}
