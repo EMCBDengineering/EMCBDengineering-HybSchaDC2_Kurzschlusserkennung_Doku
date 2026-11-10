@@ -4,15 +4,17 @@
 
 \begin{document}
 
+\def\coilcolor{orange!85!black}
+
 \begin{tikzpicture}[
     line cap=round,
     line join=round,
     coil/.style={
-        draw=orange!85!black,
+        draw=\coilcolor,
         line width=1.4pt
     },
     kontakt/.style={
-        circle, draw=orange!85!black, fill=white, inner sep=0pt, minimum size=4pt, line width=1.4pt
+        circle, draw=\coilcolor, fill=white, inner sep=0pt, minimum size=4pt, line width=1.4pt
     }
 ]
 
@@ -52,7 +54,7 @@
 ]
 
 % Plus-Kontakt
-\node[kontakt, label={[text=orange!85!black]below: {\bfseries +}}] at (-\R - 0.1, 0, \D) {};
+\node[kontakt, label={[text=\coilcolor]below: {\bfseries +}}] at (-\R - 0.1, 0, \D) {};
 
 % Spule
 \foreach \i in {0,...,\N} {
@@ -73,7 +75,7 @@
 }
 
 % Minus-Kontakt
-\node[kontakt, label={[text=orange!85!black]right: {\bfseries -}}] at (-\R, \N + \H + 0.1, \D) {};
+\node[kontakt, label={[text=\coilcolor]right: {\bfseries -}}] at (-\R, \N + \H + 0.1, \D) {};
 
 % Parameter Breite der Spule
 \draw[dashed, gray] (-\R, 0, -1) -- +(0, 0, 1);
