@@ -16,3 +16,23 @@
     \item wie steil darf bzw. muss der Stromanstieg sein, damit ich ihn als Kurzschluss werte?
     \item wie berechnet sich die Gegeninduktivität \gls{gegeninduktivitaet}?
 \end{itemize}
+
+\section{Berechnung Gegeninduktivität Leiter zu einfacher Spule}
+
+\begin{align}
+    \gls{gegeninduktivitaet} = \frac{\gls{permeabilitaet} \cdot \gls{windungszahl} \cdot \gls{spule_planar_laenge}}{2\pi} \cdot \ln{\left(\frac{\gls{spule_mindestabstand} + \gls{spule_planar_hoehe}}{\gls{spule_mindestabstand}}\right)}
+\end{align}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{planare_spule.pdf}
+    \caption{Aufbau einer planaren Spulenanordnung, oberhalb stromdurchflossener Leiter}
+    \label{fig:planare_spule_aufbau}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{deplatzierung.pdf}
+    \caption{relativer Fehler bei Deplatzierung einer planaren Spulenanordnung in $z$-Richtung}
+    \label{fig:planare_spule_deplatzierungsfehler}
+\end{figure}

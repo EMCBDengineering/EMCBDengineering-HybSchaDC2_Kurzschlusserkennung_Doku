@@ -35,7 +35,7 @@
 
 
 % Parameter der Spule
-\def\N{6}       % Windungszahl
+\def\N{5}       % Windungszahl
 \def\R{1.5}     % halbe Breite
 \def\H{1}     % Spulenlänge
 \def\D{1.5}     % Spulentiefe
@@ -73,7 +73,7 @@
 }
 
 % Minus-Kontakt
-\node[kontakt, label={[text=orange!85!black]left: {\bfseries -}}] at (-\R, \N + \H + 0.1, \D) {};
+\node[kontakt, label={[text=orange!85!black]right: {\bfseries -}}] at (-\R, \N + \H + 0.1, \D) {};
 
 % Parameter Breite der Spule
 \draw[dashed, gray] (-\R, 0, -1) -- +(0, 0, 1);
@@ -83,7 +83,7 @@
 % Parameter Höhe der Spule
 \draw[dashed, gray] (-2, 0, \D) -- +(-0.5, 0, 0);
 \draw[dashed, gray] (-2, 0, 0) -- +(-0.5, 0, 0);
-\draw[<->, gray, dashed] (-2.25, 0, \D) -- node[left] {$R$} +(0, 0, -\D);
+\draw[<->, gray, dashed] (-2.25, 0, \D) -- node[left] {$h$} +(0, 0, -\D);
 
 
 % Stromdurchflossener Leiter (parallel zur x-Achse)
@@ -121,7 +121,7 @@ plot[
     middlearrow
 ]
 plot[
-    domain=12:24,
+    domain=36:48,
     samples=15,
     variable=\t
 ]
