@@ -1,0 +1,43 @@
+\documentclass[tikz]{standalone}
+\usepackage{tikz}
+\usepackage[european]{circuitikz}
+\usepackage{amsmath}
+
+\input{symbole_schaltplan.tex}
+
+
+\begin{document}
+
+\begin{circuitikz}[remember picture]
+    % quelle
+    \draw (0, -2) coordinate (UNetzStart) 
+        to[european voltage source, l=$U_{\text{Netz}}$] (0, 0)
+        coordinate (UNetzEnd);
+
+
+    % stromsensoren
+    \node[
+        draw, dashed, gray,
+        minimum width=6cm,
+        minimum height=2cm,
+        anchor=south west
+    ] (rect) at (1.5, 1) {};
+    \node[above, gray] at (rect.north) {Stromsensoren};
+    \pic (Hall) at (3, 2) {hall sensor};
+    \draw (UNetzEnd) |- (Hall-west);
+
+    \pic (Rogowski) at (6, 2) {rogowski sensor};
+    \draw (Hall-east) -- (Rogowski-west);
+
+
+    % hybrid circuit breaker
+
+
+    % controller
+
+    
+    % last
+
+\end{circuitikz}
+
+\end{document}
