@@ -1,10 +1,40 @@
 \chapter{Einleitung} \label{chap:einleitung}
 
 \begin{itemize}
-    \item warum überhaupt DC?
-    \item überblick geben, das wir mitten in der Energiewende sind, ...
+    \item im rahmen der energiewende werden immer mehr teile der energieversorgung von \gls{ac} auf \gls{dc} umgestellt
+    \item bsp.: photovoltaik, batterien von elektro-autos, hgü-leitungen
+    \item um im fehlerfall die verbindung zu trennen, benötigt es geeignete schalter
+    \item dafür werden im projekt HybSchaDC 2 Hybrid-Schalter untersucht
+    \item damit ein schalter auslöst, muss der zustand des stroms bekannt sein
+    \item das bedeutet, das der momentanwert und der anstieg des stroms gemessen werden müssen
+    \item diese arbeit beschäftigt sich damit, den anstieg des stroms zu messen
+    \item Ziel des Projekts ist unter anderem die Integration aller Sensoren auf einer platine
 \end{itemize}
 
+eine elegante art den stromanstieg zu messen, sind rogowski-spulen
+\begin{itemize}
+    \item dabei handelt es sich um spulen in einer ring-form, somit mit geschlossener mittellinie (hier noch ein bild einfügen)
+    \item ihre eleganz ist die beliebige platzierbarkeit des stromdurchflossenen leiters im inneren der spule (siehe dazu \cref{appendix:rogowski_maxwell})
+    \item nachteilig sind
+    \begin{itemize}
+        \item platzbadarf (schalter soll so klein wie möglich sein)
+        \item spule muss einmal geschlossen um den leiter gehen (muss sicher gestellt werden) (ggf. auch problem des platzbedarfs)
+        \item preis (je kleiner die spule, desto höher die fertigungsgenauigkeiten, desto teurer)
+    \end{itemize}
+\end{itemize}
+
+um einen integrierten sensor zu erhalten wird dazu der planare ansatz untersucht (hier noch bild einfügen)
+\begin{itemize}
+    \item vorteile:
+    \begin{itemize}
+        \item kann kostengünstig hergestellt werden (sind nur vias und leiterbahnen in pcb)
+        \item keine geschlossene form erforderlich
+    \end{itemize}
+    \item nachteile:
+    \begin{itemize}
+        \item platzierungsfehler wirken sich auf die gegeninduktivität zwischen stromdurchflossenem leiter und spule aus (und damit auf die genauigkeit der messung des stromanstiegs)
+    \end{itemize}
+\end{itemize}
 
 
 
