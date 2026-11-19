@@ -1,7 +1,11 @@
-\documentclass[tikz]{standalone}
+% !TeX program = pdflatex
+
+\documentclass[border=1mm]{standalone}
 \usepackage{tikz}
 \usepackage[european]{circuitikz}
 \usepackage{amsmath}
+
+\usetikzlibrary{fit}
 
 \input{symbole_schaltplan.tex}
 
@@ -9,20 +13,20 @@
 \begin{document}
 
 \begin{circuitikz}[remember picture]
-    % quelle
-    \draw (0, -2) coordinate (UNetzStart) 
-        to[european voltage source, l=$U_{\text{Netz}}$] (0, 0)
-        coordinate (UNetzEnd);
+    % source
+    \draw (0, 0) coordinate (UNetzEnd) 
+        to[european voltage source, V_=$U_{\text{Netz}}$, i_=$I_{\text{Netz}}$] (0, -2)
+        coordinate (UNetzStart);
 
 
-    % stromsensoren
+    % current sensors
     \node[
         draw, dashed, gray,
         minimum width=6cm,
         minimum height=2cm,
         anchor=south west
-    ] (rect) at (1.5, 1) {};
-    \node[above, gray] at (rect.north) {Stromsensoren};
+    ] (stromsensoren) at (1.5, 1) {};
+    \node[above, gray] at (stromsensoren.north) {Stromsensoren};
     \pic (Hall) at (3, 2) {hall sensor};
     \draw (UNetzEnd) |- (Hall-west);
 
@@ -31,12 +35,44 @@
 
 
     % hybrid circuit breaker
+    \begin{scope}[local bounding box=HCB]
+        \pic (HCB_circuit) at (9, 2) {hcb};
+    \end{scope}
+    \node[
+        draw, dashed, gray,
+        fit=(HCB),
+        inner xsep=2mm,
+        inner ysep=0mm
+    ] (HCB_box) {};
+    \node[above, gray] at (HCB_box.north) {HCB};
+    \draw (Rogowski-east) -- (HCB_circuit-input);
+
+
+    % voltage sensor
+    \draw (HCB_circuit-input_lower) |- ++(0, -2) to[rmeterwa, t=V, name=Vmeter] ++(3.5, 0) -- (HCB_circuit-output_lower);
 
 
     % controller
+    \node[
+        rectangle, draw,
+        minimum height=1cm,
+        minimum width=2cm
+    ] (controller) at (5, -3) {Controller};
+    \draw[->] ([yshift=2mm]controller.east) -- ++(1, 0) |- ([yshift=-2cm]HCB_box.west);
+    \draw[->] (Vmeter.south) |- ([yshift=-2mm]controller.east);
+    \draw[->] (Hall-south) -- ++(0, -1) -| ([xshift=-3mm]controller.north);
+    \draw[->] (Rogowski-south) -- ++(0, -1) -| ([xshift=3mm]controller.north);
 
     
-    % last
+    % load
+    \node[
+        rectangle, draw,
+        minimum height=1cm,
+        minimum width=2cm
+    ] (load) at (15, 0) {Last};
+    \draw (HCB_circuit-output) -| (load.north);
+    \draw (load.south) -- ++(0, -4) -| (UNetzStart);
+
 
 \end{circuitikz}
 
