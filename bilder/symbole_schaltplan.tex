@@ -49,31 +49,31 @@
 
 
 \tikzset{
-    pics/hcb/.style={
+    pics/loadpath/.style={
         code={
             \coordinate (-input) at (0, 0);
             \coordinate (-output) at (3.5, 0);
 
-            \draw (-input) to[cute open switch, l_=MDS] +(0, 1.5) coordinate (MDS_end);
-            \draw (0.75, 1.5) coordinate (MBS_begin) to[push button, l=MBS] +(2, 0) coordinate (MBS_end);
-            \draw (0.75, 0) coordinate (MOV_begin) to[mov, l=MOV] +(2, 0) coordinate (MOV_end);
-            \draw (1, -1.5) node[nigbt, bodydiode, rotate=90] (IGBT_1) {};
-            \draw (2.5, -1.5) node[nigbt, bodydiode, rotate=90, yscale=-1] (IGBT_2) {};
+            \draw (0.75, 1) coordinate (MBS_begin) to[push button, l=MBS] +(2, 0) coordinate (MBS_end);
+            \draw (-input) to[normal open switch, l={MDS}] +(0, -1) coordinate (MDS_end);
+            \draw (MDS_end) coordinate (MOV_begin) to[mov, l=MOV] +(3.5, 0) coordinate (MOV_end);
+            \draw (1, -2) node[nigbt, bodydiode, rotate=90] (IGBT_1) {};
+            \draw (2.5, -2) node[nigbt, bodydiode, rotate=90, yscale=-1] (IGBT_2) {};
             \draw (IGBT_1.G) -- (IGBT_2.G);
 
             \node[below] at ($(IGBT_1.G)!0.5!(IGBT_2.G)$) {SCS};
 
-            \draw (MDS_end) -- (MBS_begin);
-            \draw (-input) -- (MOV_begin);
-            \draw (-input) |- (IGBT_1.C);
+            \draw (-input) |- (MBS_begin);
+            \draw (MDS_end) -- (MOV_begin);
+            \draw (MDS_end) |- (IGBT_1.C);
             \draw (MBS_end) -| (-output);
             \draw (MOV_end) -- (-output);
             \draw (IGBT_2.C) -| (-output);
 
-            \coordinate (-input_lower) at (0, -1.5);
-            \coordinate (-input_upper) at (0, 1.5);
-            \coordinate (-output_lower) at (3.5, -1.5);
-            \coordinate (-output_upprt) at (3.5, 1.5);
+            \coordinate (-input_lower) at (0, -2);
+            \coordinate (-input_upper) at (0.75, 1);
+            \coordinate (-output_lower) at (3.5, -2);
+            \coordinate (-output_upper) at (3.5, 1);
         }
     }
 }

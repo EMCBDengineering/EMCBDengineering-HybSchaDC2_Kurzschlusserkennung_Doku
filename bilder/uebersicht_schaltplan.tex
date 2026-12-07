@@ -23,33 +23,39 @@
     \node[
         draw, dashed, gray,
         minimum width=6cm,
-        minimum height=2cm,
+        minimum height=2.5cm,
         anchor=south west
-    ] (stromsensoren) at (1.5, 1) {};
+    ] (stromsensoren) at (1.5, 0) {};
     \node[above, gray] at (stromsensoren.north) {Stromsensoren};
-    \pic (Hall) at (3, 2) {hall sensor};
-    \draw (UNetzEnd) |- (Hall-west);
+    \pic (Hall) at (3, 1) {hall sensor};
 
-    \pic (Rogowski) at (6, 2) {rogowski sensor};
-    \draw (Hall-east) -- (Rogowski-west);
+    \pic (Rogowski) at (6, 1) {rogowski sensor};
 
 
     % hybrid circuit breaker
-    \begin{scope}[local bounding box=HCB]
-        \pic (HCB_circuit) at (9, 2) {hcb};
+    \begin{scope}[local bounding box=Loadpath]
+        \pic (Loadpath_circuit) at (9, 2) {loadpath};
     \end{scope}
     \node[
         draw, dashed, gray,
-        fit=(HCB),
+        fit=(Loadpath),
         inner xsep=2mm,
-        inner ysep=0mm
-    ] (HCB_box) {};
-    \node[above, gray] at (HCB_box.north) {HCB};
-    \draw (Rogowski-east) -- (HCB_circuit-input);
+        inner ysep=0mm,
+        minimum width=4.2cm
+    ] (Loadpath_box) {};
+    \node[above, gray] at (Loadpath_box.north) {Lastpfad};
+    \draw (UNetzEnd) |- (Loadpath_circuit-input);
 
 
     % voltage sensor
-    \draw (HCB_circuit-input_lower) |- ++(0, -2) to[rmeterwa, t=V, name=Vmeter] ++(3.5, 0) -- (HCB_circuit-output_lower);
+    \draw (Loadpath_circuit-input_lower) |- ++(0, -2.25) to[rmeterwa, t=V, name=Vmeter] ++(3.5, 0) -- (Loadpath_circuit-output_lower);
+    \node[
+        rectangle, draw=gray, dashed,
+        fit=(Vmeter),
+        minimum height = 1.5cm,
+        minimum width = 4.2cm,
+        label={[label distance=2mm]below:{\textcolor{gray}{Spannungsmessung}}}
+    ] {};
 
 
     % controller
@@ -57,8 +63,8 @@
         rectangle, draw,
         minimum height=1cm,
         minimum width=2cm
-    ] (controller) at (5, -3) {Controller};
-    \draw[->] ([yshift=2mm]controller.east) -- ++(1, 0) |- ([yshift=-2cm]HCB_box.west);
+    ] (controller) at (3.3, -3) {Controller};
+    \draw[->] ([yshift=2mm]controller.east) -- ++(2.5, 0) |- ([yshift=-2cm]Loadpath_box.west);
     \draw[->] (Vmeter.south) |- ([yshift=-2mm]controller.east);
     \draw[->] (Hall-south) -- ++(0, -1) -| ([xshift=-3mm]controller.north);
     \draw[->] (Rogowski-south) -- ++(0, -1) -| ([xshift=3mm]controller.north);
@@ -70,7 +76,7 @@
         minimum height=1cm,
         minimum width=2cm
     ] (load) at (15, 0) {Last};
-    \draw (HCB_circuit-output) -| (load.north);
+    \draw (Loadpath_circuit-output) -| (load.north);
     \draw (load.south) -- ++(0, -4) -| (UNetzStart);
 
 
