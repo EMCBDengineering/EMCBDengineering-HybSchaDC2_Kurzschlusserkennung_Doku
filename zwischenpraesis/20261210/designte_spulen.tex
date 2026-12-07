@@ -1,0 +1,61 @@
+\section{Designte Spulen}
+
+\begin{frame}{\insertsection}
+    \begin{table}
+        \centering
+        \begin{tabular}{m{5cm} m{5cm}}
+            $\gls{spannung_induziert} = \gls{gegeninduktivitaet} \cdot \gls{stromanstieg}$
+
+            \vspace{0.4em}
+
+            $
+            \begin{rcases}
+                \gls{stromanstieg} = \qty{5}{\ampere\per\micro\second} \\
+                \gls{spannung_induziert} = \qty{100}{\milli\volt}
+            \end{rcases} \gls{gegeninduktivitaet}_{max} = \qty{20}{\nano\henry}
+            $
+
+            \vspace{0.4em}
+
+            $\gls{gegeninduktivitaet} = \frac{\gls{permeabilitaet} \cdot \gls{windungszahl} \cdot \gls{spule_planar_laenge}}{2\pi} \cdot \ln{\left(\frac{\gls{spule_mindestabstand} + \gls{spule_planar_hoehe}}{\gls{spule_mindestabstand}}\right)}$
+
+            &
+            \includegraphics[width=\linewidth]{planare_spule.pdf}
+        \end{tabular}
+    \end{table}
+    \begin{table}
+        \centering
+        \begin{tabular}{c|c}
+            $
+                \begin{rcases}
+                    \gls{spule_planar_laenge} = \qty{4}{\milli\meter} \\
+                    \gls{windungszahl} = 9
+                \end{rcases} \text{\gls{gegeninduktivitaet} = \qty{1}{\nano\henry}} 
+            $
+            &
+            $
+                \begin{rcases}
+                    \gls{spule_planar_laenge} = \qty{20}{\milli\meter} \\
+                    \gls{windungszahl} = 18
+                \end{rcases} \text{\gls{gegeninduktivitaet} = \qty{10}{\nano\henry}}
+            $ \\
+
+            \hline
+
+            $
+                \begin{rcases}
+                    \gls{spule_planar_laenge} = \qty{40}{\milli\meter} \\
+                    \gls{windungszahl} = 9
+                \end{rcases} \text{\gls{gegeninduktivitaet} = \qty{10}{\nano\henry}} 
+            $
+            &
+            $
+                \begin{rcases}
+                    \gls{spule_planar_laenge} = \qty{40}{\milli\meter} \\
+                    \gls{windungszahl} = 18
+                \end{rcases} \text{\gls{gegeninduktivitaet} = \qty{20}{\nano\henry}}
+            $ \\
+        \end{tabular}
+        \caption{Parameter der gefertigten Spulen, allgemein $\gls{spule_mindestabstand} = \qty{10}{\milli\meter}$ und $\gls{spule_planar_hoehe} = \qty{1.6}{\milli\meter}$}
+    \end{table}
+\end{frame}

@@ -1,0 +1,33 @@
+\usepackage{tikz}
+
+\usetikzlibrary{calc}
+\usetikzlibrary{intersections}
+\usetikzlibrary{decorations.pathreplacing}
+\usetikzlibrary{angles, quotes, arrows.meta}
+\usetikzlibrary{positioning}
+
+
+\setbeamertemplate{title page}{
+    \centering
+    
+    \begin{tikzpicture}[remember picture, overlay]
+        \node at (-2.5, 1) [opacity=0.25] {\includegraphics[height=3cm]{Technische_Universität_Ilmenau_kurz.pdf}};
+        \node at (2.5, 1) [opacity=0.25] {\includegraphics[height=1.5cm]{panasonic_industry_logo.pdf}};
+    \end{tikzpicture}
+
+    \Huge{Forschungspraktikum}
+
+    \large{von Manuel Kolb}
+
+    \Large{Zwischenbericht}
+
+    \large{\today}
+
+    \begin{tikzpicture}[remember picture, overlay]
+        \node at (0, -1) [opacity=0.5] {\includegraphics[height=3cm]{HybschaDC2_logo_white.jpg}};    
+    \end{tikzpicture}
+
+
+
+
+}

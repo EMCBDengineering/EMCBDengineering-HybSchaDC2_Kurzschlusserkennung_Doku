@@ -1,0 +1,78 @@
+\documentclass[aspectratio=169]{beamer}
+
+\usetheme{PaloAlto}
+\usecolortheme{beaver}
+
+% Schriftkonfiguration
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\usepackage[ngerman]{babel}
+\usepackage{nicefrac}
+\usepackage{siunitx}
+\sisetup{
+    locale = DE,
+    per-mode = fraction,
+    fraction-function = \nicefrac
+}
+% \usepackage[table]{xcolor}
+\usepackage{colortbl}
+\usepackage{xspace}
+\usepackage[acronym]{glossaries} % für Glossare
+\usepackage{mathtools}
+\usepackage{graphicx}
+% \usepackage[backend=biber, style=ieee]{biblatex}
+% \addbibresource{../../literatur.bib}
+\usepackage{url}
+\usepackage{notoccite} % für zitierung in bildunterschriften
+
+\setmainfont{Libertinus Serif}
+\setsansfont{Libertinus Sans}
+\setmathfont{Libertinus Math}
+
+\setbeamertemplate{caption}[numbered]
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{bibliography item}{\insertbiblabel}
+
+\graphicspath{{../../bilder/}}
+
+\newcommand{\didt}{\ensuremath{\nicefrac{\mathrm{d}i}{\mathrm{d}t}}\xspace}
+
+\input{../../parameter}
+\input{../titelseite}
+\makeglossaries
+\input{../../glossar}
+
+
+\begin{document}
+
+\begin{frame}[plain]
+    \titlepage
+\end{frame}
+
+
+\begin{frame}{Gliederung}
+    \tableofcontents
+\end{frame}
+
+\input{projekt.tex}
+\input{messmoeglichkeiten.tex}
+\input{induktive_messmittel.tex}
+\input{designte_spulen.tex}
+\input{kalibrierung.tex}
+\input{fehlerquellen.tex}
+
+
+\section{Glossar}
+\begin{frame}[allowframebreaks]{\insertsection}
+    \printglossaries
+\end{frame}
+
+\section{Literaturverzeichnis}
+\begin{frame}[allowframebreaks]{\insertsection}
+    \bibliographystyle{ieeetr}
+    \bibliography{../../literatur.bib}
+\end{frame}
+
+
+
+\end{document}
