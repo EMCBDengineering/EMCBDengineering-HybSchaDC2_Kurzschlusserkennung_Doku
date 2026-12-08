@@ -1,6 +1,8 @@
-\section{Messmöglichkeiten}
+\section{Messtechnik}
 
-\begin{frame}{\insertsection}
+\subsection{Messmöglichkeiten}
+
+\begin{frame}{\insertsubsection}
     \begin{table}
         \centering
         \begin{tabular}{p{5cm}|p{5cm}}
@@ -11,14 +13,15 @@
             {\only<5->{\cellcolor{red!50}}}
             \begin{itemize}
                 \item<3-> mittels Shunt-Widerstand
-                \item<3-> in Signalverarbeitung differenzieren
+                \item<3-> $\gls{stromanstieg} \approx \frac{\nicefrac{\Delta \gls{Spannung}}{\gls{Widerstand}}}{\Delta \gls{zeit}} $
                 \item<3-> keine galvanische Trennung
+                \item<3-> Leistungsverlust
             \end{itemize}
             &
             {\only<5->{\cellcolor{green!50}}}
             \begin{itemize}
                 \item<4-> induzierte Spannung messen
-                \item<4-> mit bekannter Induktivität kann \gls{stromanstieg} ermittelt werden
+                \item<4-> $\gls{spannung_induziert} = \gls{gegeninduktivitaet} \cdot \gls{stromanstieg}$
                 \item<4-> galvanisch getrennt
             \end{itemize}
             \\

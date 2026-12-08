@@ -1,14 +1,14 @@
-\section{Designte Spulen}
+\subsection{Designte Spulen}
 
-\begin{frame}{\insertsection}
+\begin{frame}{\insertsubsection}
     \begin{table}
         \centering
         \begin{tabular}{m{5cm} m{5cm}}
-            \visible<3->{$\gls{spannung_induziert} = \gls{gegeninduktivitaet} \cdot \gls{stromanstieg}$}
+            \visible<2->{$\gls{spannung_induziert} = \gls{gegeninduktivitaet} \cdot \gls{stromanstieg}$}
 
             \vspace{0.4em}
 
-            \visible<4->{
+            \visible<3->{
                 $
                 \begin{rcases}
                     \gls{stromanstieg} = \qty{5}{\ampere\per\micro\second} \\
@@ -19,17 +19,17 @@
 
             \vspace{0.4em}
 
-            \visible<5->{$\gls{gegeninduktivitaet} = \frac{\gls{permeabilitaet} \cdot \gls{windungszahl} \cdot \gls{spule_planar_laenge}}{2\pi} \cdot \ln{\left(\frac{\gls{spule_mindestabstand} + \gls{spule_planar_hoehe}}{\gls{spule_mindestabstand}}\right)}$}
+            \visible<4->{$\gls{gegeninduktivitaet} = \frac{\gls{permeabilitaet} \cdot \gls{windungszahl} \cdot \gls{spule_planar_laenge}}{2\pi} \cdot \ln{\left(\frac{\gls{spule_mindestabstand} + \gls{spule_planar_hoehe}}{\gls{spule_mindestabstand}}\right)}$}
 
             &
-            \visible<2->{\includegraphics[width=\linewidth]{planare_spule.pdf}}
+            \visible<1->{\includegraphics[width=\linewidth]{planare_spule.pdf}}
         \end{tabular}
     \end{table}
-    \visible<6->{
+    \visible<5->{
         \begin{table}
             \centering
             \begin{tabular}{c|c}
-                \visible<7->{
+                \visible<6->{
                     $
                         \begin{rcases}
                             \gls{spule_planar_laenge} = \qty{40}{\milli\meter} \\
@@ -38,7 +38,7 @@
                     $
                 }
                 &
-                \visible<8->{
+                \visible<7->{
                     $
                         \begin{rcases}
                             \gls{spule_planar_laenge} = \qty{20}{\milli\meter} \\
@@ -49,7 +49,7 @@
 
                 \hline
 
-                \visible<8->{
+                \visible<7->{
                     $
                         \begin{rcases}
                             \gls{spule_planar_laenge} = \qty{40}{\milli\meter} \\
@@ -58,7 +58,7 @@
                     $
                 }
                 &
-                \visible<9->{
+                \visible<8->{
                     $
                         \begin{rcases}
                             \gls{spule_planar_laenge} = \qty{4}{\milli\meter} \\

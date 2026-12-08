@@ -3,17 +3,7 @@
 \begin{frame}{\insertsection}
 
 \begin{columns}[c]
-    \begin{column}{0.35\textwidth}
-        \begin{itemize}
-            \item<2-> Entwicklung eines Hybrid-Schalters
-            \item<2-> $\gls{Spannung}_{Netz} = \qty{1500}{\V}$, $\gls{Strom}_{Netz} = \qty{500}{\A}$
-            \item<3-> bisher besteht technischer Demonstrator
-            \item<4-> es müssen die Zustände von Strom \& Spannung gemessen werden
-            \item<4-> Praktikum: Stromanstieg mit $\gls{stromanstieg} = \qty{5}{\ampere\per\micro\second}$
-        \end{itemize}
-    \end{column}
-
-    \begin{column}{0.65\textwidth}
+    \begin{column}{0.5\textwidth}
         \centering
         \only<2->{
             \begin{figure}
@@ -23,8 +13,26 @@
             \end{figure}
         }
     \end{column}
+
+    \begin{column}{0.35\textwidth}
+        \begin{itemize}
+            \item<2-> Entwicklung eines Leitungsschutzschalters
+            \item<2-> $\gls{Spannung}_{Netz} = \qty{1500}{\V}$, $\gls{Strom}_{Netz} = \qty{500}{\A}$
+            \item<4-> es müssen die Zustände von Strom \& Spannung gemessen werden
+            \item<5-> Praktikum: Stromanstieg mit $\gls{stromanstieg} = \qtyrange{1}{10}{\ampere\per\micro\second}$
+        \end{itemize}
+    \end{column}  
 \end{columns}
 
+\only<3->{
+    \begin{tikzpicture}
+        \node (sense) at (0, 0) [draw, process, minimum width=1.5cm, minimum height=1cm] {messen};
+        \node (detect) at (3, 0) [draw, process, minimum width=1.5cm, minimum height=1cm] {detektieren};
+        \node (react) at (6, 0) [draw, process, minimum width=1.5cm, minimum height=1cm] {reagieren};
 
+        \draw[->] (sense.east) -- (detect.west);
+        \draw[->] (detect.east) -- (react.west);
+    \end{tikzpicture}
+}
 
 \end{frame}

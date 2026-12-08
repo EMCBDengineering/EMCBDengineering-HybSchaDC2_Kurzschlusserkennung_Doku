@@ -24,6 +24,10 @@
 % \addbibresource{../../literatur.bib}
 \usepackage{url}
 \usepackage{notoccite} % für zitierung in bildunterschriften
+\usepackage{tikz}
+\usepackage{flowchart}
+\usepackage[utf8]{inputenc}
+
 
 \setmainfont{Libertinus Serif}
 \setsansfont{Libertinus Sans}
@@ -35,12 +39,12 @@
 
 \graphicspath{{../../bilder/}}
 
-\newcommand{\didt}{\ensuremath{\nicefrac{\mathrm{d}i}{\mathrm{d}t}}\xspace}
-
 \input{../../parameter}
 \input{../titelseite}
 \makeglossaries
 \input{../../glossar}
+
+\setcounter{tocdepth}{1}
 
 
 \begin{document}
@@ -60,17 +64,19 @@
 \input{designte_spulen.tex}
 \input{kalibrierung.tex}
 \input{fehlerquellen.tex}
+\input{ausblick.tex}
 
 
-\section{Glossar}
-\begin{frame}[allowframebreaks]{\insertsection}
-    \printglossaries
-\end{frame}
-
-\section{Literaturverzeichnis}
-\begin{frame}[allowframebreaks]{\insertsection}
+\section{Literaturverzeichnis \& Glossar}
+\subsection{Literatur}
+\begin{frame}[allowframebreaks]{\insertsubsection}
     \bibliographystyle{ieeetr}
     \bibliography{../../literatur.bib}
+\end{frame}
+
+\subsection{Glossar}
+\begin{frame}[allowframebreaks]{\insertsubsection}
+    \printglossaries
 \end{frame}
 
 
