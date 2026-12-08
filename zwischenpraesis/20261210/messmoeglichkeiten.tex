@@ -4,23 +4,22 @@
     \begin{table}
         \centering
         \begin{tabular}{p{5cm}|p{5cm}}
-            \multicolumn{1}{>{{\cellcolor{red!50}}}c|}{\textbf{resistiv}} &
-            \multicolumn{1}{>{{\cellcolor{green!50}}}c}{\textbf{induktiv}} \\
+            \multicolumn{1}{>{\only<5->{\cellcolor{red!50}}}c|}{\only<2->{\textbf{resistiv}}} &
+            \multicolumn{1}{>{\only<5->{\cellcolor{green!50}}}c}{\only<2->{\textbf{induktiv}}} \\
             \hline
             
-            {\cellcolor{red!50}}
+            {\only<5->{\cellcolor{red!50}}}
             \begin{itemize}
-                \item mittels Shunt-Widerstand
-                \item in Signalverarbeitung differenzieren
-                \item keine galvanische Trennung
+                \item<3-> mittels Shunt-Widerstand
+                \item<3-> in Signalverarbeitung differenzieren
+                \item<3-> keine galvanische Trennung
             \end{itemize}
             &
-            {\cellcolor{green!50}}
+            {\only<5->{\cellcolor{green!50}}}
             \begin{itemize}
-                \item induzierte Spannung messen
-                \item mit bekannter Induktivität kann
-                \gls{stromanstieg} ermittelt werden
-                \item galvanisch getrennt
+                \item<4-> induzierte Spannung messen
+                \item<4-> mit bekannter Induktivität kann \gls{stromanstieg} ermittelt werden
+                \item<4-> galvanisch getrennt
             \end{itemize}
             \\
         \end{tabular}

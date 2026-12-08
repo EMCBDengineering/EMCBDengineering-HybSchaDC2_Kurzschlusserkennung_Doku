@@ -4,22 +4,22 @@
     \begin{table}
         \centering
         \begin{tabular}{p{5cm}|p{5cm}}
-            \multicolumn{1}{c|}{\textbf{Rogowski-Spule}} &
-            \multicolumn{1}{c}{\textbf{planare Spule}} \\
+            \multicolumn{1}{c|}{\only<2->{\textbf{Rogowski-Spule}}} &
+            \multicolumn{1}{c}{\only<2->{\textbf{planare Spule}}} \\
             \hline
 
-            \includegraphics[width=\linewidth]{rogowski_spule.pdf} & 
-            \includegraphics[width=\linewidth]{planare_spule.pdf} \\
+            \visible<3->{\includegraphics[width=\linewidth]{rogowski_spule.pdf}} & 
+            \visible<5->{\includegraphics[width=\linewidth]{planare_spule.pdf}} \\
             \hline
 
             \begin{itemize}
-                \item $ \gls{Strom} = \oint_s \gls{magnetische_feldstaerke} \cdot \mathrm{d}\vec{l} $
-                \item $\gls{gegeninduktivitaet} = const.$, siehe ~\cite[S. 21]{9756401}
-                \item teuer
+                \item<4-> $\gls{Strom} = \oint_s \gls{magnetische_feldstaerke} \cdot \mathrm{d}\vec{l}$
+                \item<4-> $\gls{gegeninduktivitaet} = const.$, siehe ~\cite[S. 21]{9756401}
+                \item<4-> teuer
             \end{itemize} &
             \begin{itemize}
-                \item $\gls{gegeninduktivitaet} \propto \ln(\nicefrac{1}{\gls{spule_mindestabstand}})$
-                \item billig, kann leicht in PCB integriert werden
+                \item<6-> $\gls{gegeninduktivitaet} \propto \ln(\nicefrac{1}{\gls{spule_mindestabstand}})$
+                \item<6-> billig, kann leicht in PCB integriert werden
             \end{itemize} \\
             
         \end{tabular}

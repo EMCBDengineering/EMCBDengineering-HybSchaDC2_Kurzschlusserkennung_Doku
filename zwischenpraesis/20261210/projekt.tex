@@ -5,21 +5,23 @@
 \begin{columns}[c]
     \begin{column}{0.35\textwidth}
         \begin{itemize}
-            \item Entwicklung eines Hybrid-Schalters
-            \item $\gls{Spannung}_{Netz} = \qty{1500}{\V}$, $\gls{Strom}_{Netz} = \qty{500}{\A}$
-            \item bisher besteht technischer Demonstrator
-            \item es müssen die Zustände von Strom \& Spannung gemessen werden
-            \item Praktikum: Stromanstieg mit $\gls{stromanstieg} = \qty{5}{\ampere\per\micro\second}$
+            \item<2-> Entwicklung eines Hybrid-Schalters
+            \item<2-> $\gls{Spannung}_{Netz} = \qty{1500}{\V}$, $\gls{Strom}_{Netz} = \qty{500}{\A}$
+            \item<3-> bisher besteht technischer Demonstrator
+            \item<4-> es müssen die Zustände von Strom \& Spannung gemessen werden
+            \item<4-> Praktikum: Stromanstieg mit $\gls{stromanstieg} = \qty{5}{\ampere\per\micro\second}$
         \end{itemize}
     \end{column}
 
     \begin{column}{0.65\textwidth}
         \centering
-        \begin{figure}
-            \includegraphics[width=\linewidth]{uebersicht_schaltplan.pdf}
-            \caption{Stromnetz mit Lage der Sensoren, des Schalters und der Last}
-            \label{fig:stromnetz}
-        \end{figure}
+        \only<2->{
+            \begin{figure}
+                \includegraphics[width=\linewidth]{uebersicht_schaltplan.pdf}
+                \caption{Stromnetz mit Lage der Sensoren, des Schalters und der Last}
+                \label{fig:stromnetz}
+            \end{figure}
+        }
     \end{column}
 \end{columns}
 
